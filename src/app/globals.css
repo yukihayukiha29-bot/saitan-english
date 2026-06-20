@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #0b1f1d;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Pressable, Duolingo-style primary button */
+  .btn-press {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-2xl font-display font-extrabold tracking-tight
+           transition-all duration-100 active:translate-y-[3px] active:shadow-none
+           focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/40 disabled:opacity-50 disabled:active:translate-y-0;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-white shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold;
+  }
+
+  .container-app {
+    @apply mx-auto w-full max-w-lg px-5;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-mesh {
+    background:
+      radial-gradient(60% 50% at 80% 0%, rgba(125, 228, 221, 0.35) 0%, rgba(255, 255, 255, 0) 70%),
+      radial-gradient(50% 40% at 0% 20%, rgba(67, 199, 187, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
